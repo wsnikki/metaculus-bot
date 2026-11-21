@@ -1,0 +1,48 @@
+{
+  "id": 900004,
+  "title": "How many members of the Federal Open Market Committee will dissent at the meeting ending 16 December 2026?",
+  "published_at": "2026-12-14T15:00:00Z",
+  "nr_forecasters": 0,
+  "forecasts_count": 0,
+  "projects": {
+    "default_project": {
+      "id": 0,
+      "slug": "sample"
+    },
+    "tournament": [
+      {
+        "slug": "sample-questions"
+      }
+    ],
+    "category": []
+  },
+  "question": {
+    "id": 800004,
+    "type": "discrete",
+    "title": "How many members of the Federal Open Market Committee will dissent at the meeting ending 16 December 2026?",
+    "status": "open",
+    "description": "SAMPLE QUESTION written for this repository's tests. It is not a real Metaculus question and was never posted. FOMC policy statements list the members who voted against the committee's decision.",
+    "resolution_criteria": "Resolves to the number of voting members recorded as voting against the policy action in the FOMC statement for the meeting ending 16 December 2026.",
+    "fine_print": "",
+    "open_time": "2026-12-14T15:00:00Z",
+    "scheduled_close_time": "2026-12-14T18:00:00Z",
+    "scheduled_resolve_time": "2026-12-17T00:00:00Z",
+    "question_weight": 1.0,
+    "include_bots_in_aggregates": true,
+    "resolution": null,
+    "my_forecasts": {
+      "history": []
+    },
+    "unit": "dissents",
+    "open_lower_bound": false,
+    "open_upper_bound": true,
+    "scaling": {
+      "range_min": -0.5,
+      "range_max": 5.5,
+      "zero_point": null,
+      "inbound_outcome_count": 6,
+      "nominal_min": 0,
+      "nominal_max": 5
+    }
+  }
+}

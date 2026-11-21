@@ -1,0 +1,16 @@
+[
+  {
+    "title": "SAMPLE (made up): October CPI rises 3.1% from a year earlier",
+    "text": "Made-up article for tests. The all-items index rose 3.1% over the 12 months to October, after 3.0% in September. Energy prices rose in the month.",
+    "source": "sample-newswire",
+    "url": "https://example.com/sample/cpi-october",
+    "published": "2026-11-12"
+  },
+  {
+    "title": "SAMPLE (made up): Forecasters see November inflation near 3%",
+    "text": "Made-up article for tests. A survey of economists puts the median estimate for November's 12-month CPI change at 3.0%, with estimates from 2.8% to 3.2%.",
+    "source": "sample-newswire",
+    "url": "https://example.com/sample/cpi-survey",
+    "published": "2026-12-08"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "spring-2027",
+  "note": "One budget period: the two December MiniBench rounds plus the Spring 2027 season. Opened 21 Nov 2026.",
+  "cap_usd": 100.0,
+  "expected_questions": 950,
+  "openrouter_usage_at_start": null,
+  "tournaments": [
+    {"id": "minibench", "from": "2026-12-14"},
+    {"id": "current", "from": "2027-01-07"}
+  ]
+}

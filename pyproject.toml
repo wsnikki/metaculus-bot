@@ -1,0 +1,23 @@
+[project]
+name = "metaculus-bot"
+version = "0.1.0"
+description = "Forecasting bot for the Metaculus FutureEval bot tournaments, built on the official template"
+authors = [{ name = "Sangnan Wu" }]
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "forecasting-tools>=0.3.7,<0.4.0",
+    "asknews>=0.13.11,<0.14",
+    "httpx>=0.28,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "uv>=0.13,<1",   # so that `uv sync` keeps the `uv` it was run with inside .venv
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::pydantic.warnings.PydanticDeprecatedSince20"]

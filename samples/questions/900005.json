@@ -1,0 +1,45 @@
+{
+  "id": 900005,
+  "title": "When will the next crewed mission dock with the International Space Station?",
+  "published_at": "2026-12-14T15:00:00Z",
+  "nr_forecasters": 0,
+  "forecasts_count": 0,
+  "projects": {
+    "default_project": {
+      "id": 0,
+      "slug": "sample"
+    },
+    "tournament": [
+      {
+        "slug": "sample-questions"
+      }
+    ],
+    "category": []
+  },
+  "question": {
+    "id": 800005,
+    "type": "date",
+    "title": "When will the next crewed mission dock with the International Space Station?",
+    "status": "open",
+    "description": "SAMPLE QUESTION written for this repository's tests. It is not a real Metaculus question and was never posted. Crew rotation flights to the station are scheduled several months apart and often slip.",
+    "resolution_criteria": "Resolves to the date (UTC) on which the next spacecraft carrying people docks with the International Space Station after 14 December 2026, as reported by NASA.",
+    "fine_print": "",
+    "open_time": "2026-12-14T15:00:00Z",
+    "scheduled_close_time": "2026-12-14T18:00:00Z",
+    "scheduled_resolve_time": "2027-07-01T00:00:00Z",
+    "question_weight": 1.0,
+    "include_bots_in_aggregates": true,
+    "resolution": null,
+    "my_forecasts": {
+      "history": []
+    },
+    "open_lower_bound": false,
+    "open_upper_bound": true,
+    "scaling": {
+      "range_min": 1797292800.0,
+      "range_max": 1814313600.0,
+      "zero_point": null,
+      "inbound_outcome_count": null
+    }
+  }
+}

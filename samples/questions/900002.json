@@ -1,0 +1,45 @@
+{
+  "id": 900002,
+  "title": "Which of these companies will have the largest market capitalisation at the close of trading on 31 December 2026?",
+  "published_at": "2026-12-14T15:00:00Z",
+  "nr_forecasters": 0,
+  "forecasts_count": 0,
+  "projects": {
+    "default_project": {
+      "id": 0,
+      "slug": "sample"
+    },
+    "tournament": [
+      {
+        "slug": "sample-questions"
+      }
+    ],
+    "category": []
+  },
+  "question": {
+    "id": 800002,
+    "type": "multiple_choice",
+    "title": "Which of these companies will have the largest market capitalisation at the close of trading on 31 December 2026?",
+    "status": "open",
+    "description": "SAMPLE QUESTION written for this repository's tests. It is not a real Metaculus question and was never posted. The largest listed companies have traded places several times in recent years.",
+    "resolution_criteria": "Resolves to the company with the largest market capitalisation at the close of US trading on 31 December 2026, according to companiesmarketcap.com. If none of the named companies is largest, resolves Other.",
+    "fine_print": "",
+    "open_time": "2026-12-14T15:00:00Z",
+    "scheduled_close_time": "2026-12-14T18:00:00Z",
+    "scheduled_resolve_time": "2027-01-15T00:00:00Z",
+    "question_weight": 1.0,
+    "include_bots_in_aggregates": true,
+    "resolution": null,
+    "my_forecasts": {
+      "history": []
+    },
+    "options": [
+      "Nvidia",
+      "Microsoft",
+      "Apple",
+      "Alphabet",
+      "Other"
+    ],
+    "group_variable": "Company"
+  }
+}

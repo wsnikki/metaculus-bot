@@ -1,0 +1,37 @@
+{
+  "id": 900001,
+  "title": "Will the US Consumer Price Index for November 2026 show year-over-year inflation of 3.0% or higher?",
+  "published_at": "2026-12-14T15:00:00Z",
+  "nr_forecasters": 0,
+  "forecasts_count": 0,
+  "projects": {
+    "default_project": {
+      "id": 0,
+      "slug": "sample"
+    },
+    "tournament": [
+      {
+        "slug": "sample-questions"
+      }
+    ],
+    "category": []
+  },
+  "question": {
+    "id": 800001,
+    "type": "binary",
+    "title": "Will the US Consumer Price Index for November 2026 show year-over-year inflation of 3.0% or higher?",
+    "status": "open",
+    "description": "SAMPLE QUESTION written for this repository's tests. It is not a real Metaculus question and was never posted. The US Bureau of Labor Statistics publishes the Consumer Price Index for All Urban Consumers each month.",
+    "resolution_criteria": "Resolves Yes if the first BLS release for November 2026 reports a 12-month change in the all-items CPI-U, not seasonally adjusted, of 3.0% or higher. Resolves No if the figure is below 3.0%.",
+    "fine_print": "Later revisions are ignored. If the release is delayed beyond 15 January 2027, resolves No.",
+    "open_time": "2026-12-14T15:00:00Z",
+    "scheduled_close_time": "2026-12-14T18:00:00Z",
+    "scheduled_resolve_time": "2027-01-15T00:00:00Z",
+    "question_weight": 1.0,
+    "include_bots_in_aggregates": true,
+    "resolution": null,
+    "my_forecasts": {
+      "history": []
+    }
+  }
+}

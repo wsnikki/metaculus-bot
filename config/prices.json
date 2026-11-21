@@ -1,0 +1,14 @@
+{
+  "fetched": "2026-11-21",
+  "source": "https://openrouter.ai/api/v1/models",
+  "unit": "USD per million tokens; web_search is USD per search",
+  "models": {
+    "openai/gpt-6.2-sol": {"in": 2.0, "out": 10.0, "web_search": 0.01},
+    "anthropic/claude-sonnet-5.5": {"in": 2.0, "out": 10.0, "web_search": 0.01},
+    "google/gemini-4-hydrogen": {"in": 1.5, "out": 7.5, "web_search": 0.014},
+    "openai/gpt-6.1-terra": {"in": 1.0, "out": 5.0, "web_search": 0.01},
+    "google/gemini-3.8-flash": {"in": 0.825, "out": 4.125, "web_search": 0.014},
+    "anthropic/claude-haiku-5.5": {"in": 0.1, "out": 0.5, "web_search": 0.01},
+    "openai/gpt-6-luna": {"in": 0.1, "out": 0.5, "web_search": 0.01}
+  }
+}
