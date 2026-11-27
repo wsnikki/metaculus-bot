@@ -92,3 +92,5 @@ No change found on the resources page in: prize rules, payment through Ramp, the
 | Date | What |
 |---|---|
 | 21 Nov 2026 | Built on the template: base rate first, news, three models, limits by code, budget guard, journal. 100 tests pass, dry run works. Spend USD 0. |
+| 27 Nov 2026 | On her say-so Claude created the public repo https://github.com/wsnikki/metaculus-bot and pushed `main` (gh token now has `workflow`). The scheduled "Forecast on new AI tournament questions" workflow is disabled until the secrets are set (go-live step 8 re-enables it with `gh workflow enable`). She chose the cheapest models for December (no new money). Her remaining part: Metaculus and AskNews sign-up, the AskNews email. |
+| 27 Nov 2026 | Claude (headless copy of her Brave) created the Metaculus bot `baserate-bot` (her first, prize-eligible bot) and stored its token in Keychain `metaculus-bot-token`. Participation form submitted (Non-Student Hobbyist, no credits), "Your response has been recorded". AskNews email to contact@asknews.app found in her Gmail Sent, 18:13. my.asknews.app showed the login page in the copy (not signed in there). |
