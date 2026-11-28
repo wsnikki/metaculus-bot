@@ -1,16 +1,14 @@
 # Status
 
-Updated: Sat 21 Nov 2026.
+Updated: Sat 28 Nov 2026.
 
 ## Summary
-- The bot is built and passes its tests with a fake model. It has not forecast a real question yet.
-- Spent so far: USD 0.
-- Blocked on your part: six steps, about one hour, in `docs/HER-PART.md`. Last safe day: Mon 7 Dec.
+- Live set-up proven on 28 Nov: real keys, real models, forecasts posted to the unscored bot-testing-area with a private comment on each (10 of 10, checked through the Metaculus API).
+- AskNews refused free access for Fall; the bot runs without it (news from the web-search call). Re-apply after 1 Jan 2027 (needs her LinkedIn identity badge).
+- GitHub: public repo, secrets `METACULUS_TOKEN` and `OPENROUTER_API_KEY` (her shared key) set; key usage baseline recorded (USD 1.39 used of 5). The schedule stays disabled until she picks the money option.
+- Her one decision (by Mon 7 Dec): add about USD 10 so the "lean" panel with web search can run (about USD 0.044 a question, about USD 5 for December), or "cheapest" ("minimal": no news at all, about USD 0.002 a question).
 - First scored round: MiniBench, Mon 14 Dec 2026. The bot is set not to forecast anything scored before that day.
-- New since the vault note: Metaculus has closed credit requests until shortly before the next season. December needs about USD 12 of your own money, or the cheapest models.
-- New since the vault note: your OpenRouter key has USD 4.54 left and is shared with two other projects.
-- New since the vault note: a private GitHub repository cannot run every 20 minutes on the free plan. Public is free.
-- Nothing about live running is proven until the test on unscored questions has run with real keys.
+- Spent so far: USD 0.48 (three test runs on unscored questions).
 
 ## What is done
 | Item | Evidence (commands run on 21 Nov, from this folder) |
@@ -78,9 +76,9 @@ No change found on the resources page in: prize rules, payment through Ramp, the
 6. Write one line here: date, spend, forecasts, anything changed.
 
 ## Not proven
-- Posting to Metaculus, the OpenRouter calls and the AskNews calls: written from the template and the documentation, not yet run with real keys.
-- The workflows: not run. The step that saves the ledger back to the repository is new, not from the template.
-- That the three chosen models answer in the format the parser expects.
+- AskNews calls: not run (no access this season).
+- The scheduled and Test Bot workflows on GitHub: not run yet (local runs with the same commands passed). The step that saves the ledger back to the repository is new, not from the template.
+- Count questions can get a negative lower percentile (question 43321: 5% at -0.31 on a count of officials); to look at on unscored questions before 14 Dec.
 - Whether starting on 14 Dec with your own money affects the rule that "only the first MiniBench they enter will be evaluated" for extra credits. The page does not say.
 - Every limit and threshold in `bot/config.py`. They are first choices, to be judged by the journal.
 
@@ -92,6 +90,7 @@ No change found on the resources page in: prize rules, payment through Ramp, the
 | Date | What |
 |---|---|
 | 21 Nov 2026 | Built on the template: base rate first, news, three models, limits by code, budget guard, journal. 100 tests pass, dry run works. Spend USD 0. |
-| 27 Nov 2026 | On her say-so Claude created the public repo https://github.com/wsnikki/metaculus-bot and pushed `main` (gh token now has `workflow`). The scheduled "Forecast on new AI tournament questions" workflow is disabled until the secrets are set (go-live step 8 re-enables it with `gh workflow enable`). She chose the cheapest models for December (no new money). Her remaining part: Metaculus and AskNews sign-up, the AskNews email. |
+| 27 Nov 2026 | On her say-so Claude created the public repo https://github.com/wsnikki/metaculus-bot and pushed `main` (gh token now has `workflow`). The scheduled "Forecast on new AI tournament questions" workflow is disabled until the secrets are set and she picks the money option. Her remaining part then: Metaculus and AskNews sign-up, the AskNews email. |
 | 27 Nov 2026 | Claude (headless copy of her Brave) created the Metaculus bot `baserate-bot` (her first, prize-eligible bot) and stored its token in Keychain `metaculus-bot-token`. Participation form submitted (Non-Student Hobbyist, no credits), "Your response has been recorded". AskNews email to contact@asknews.app found in her Gmail Sent, 18:13. my.asknews.app showed the login page in the copy (not signed in there). |
 | 28 Nov 2026 | AskNews replied (Robert Caulk, 27 Nov 19:56): Fall FutureEval free-access applications are closed; Spring applications open 1 Jan 2027; a LinkedIn profile with the verified identity badge is required. No AskNews credentials created. |
+| 28 Nov 2026 | AskNews made optional (`keys.load_asknews`); 101 tests pass. Unscored test runs, not posted: minimal USD 0.019 for 10 forecasts (no news), lean USD 0.436 for 10 (web search). Then GitHub secrets set, baseline recorded, and a posted minimal run: "10 forecast(s) posted, 0 failed", USD 0.021; 10 private comments by baserate-bot found through the API. Season spend USD 0.48. |
