@@ -1,7 +1,8 @@
 """Secrets: read from the environment (GitHub Actions) or the macOS Keychain (this Mac). Never from a file.
 
-`load` puts each secret into this process's environment, where the Metaculus and AskNews libraries look for
-it, and stops with one instruction line per missing secret. Nothing is printed or written to disk.
+`load` puts each required secret into this process's environment, where the Metaculus and OpenRouter libraries look
+for it, and stops with one instruction line per missing secret. AskNews is optional (`load_asknews`): without it the
+bot reads news through the web-search call only. Nothing is printed or written to disk.
 """
 from __future__ import annotations
 
@@ -15,10 +16,10 @@ REQUIRED = {
     "METACULUS_TOKEN": ("metaculus-bot-token",),
     # The key Metaculus sends with its donated credits is stored on its own, so her shared key is untouched.
     "OPENROUTER_API_KEY": ("metaculus-bot-openrouter-key", "openrouter-api-key"),
-    "ASKNEWS_CLIENT_ID": ("asknews-client-id",),
-    "ASKNEWS_SECRET": ("asknews-secret",),
 }
-# AskNews also issues single API keys. If one is stored, the client id and secret are not needed.
+# AskNews is optional: free bot-maker access was refused for Fall 2026 (applications reopen 1 Jan 2027).
+# Either a client id and secret, or one API key.
+ASKNEWS_PAIR = {"ASKNEWS_CLIENT_ID": "asknews-client-id", "ASKNEWS_SECRET": "asknews-secret"}
 ASKNEWS_API_KEY = "ASKNEWS_API_KEY"
 ASKNEWS_API_KEY_SERVICE = "asknews-api-key"
 PLACEHOLDERS = {"", "REPLACE_ME", "1234567890", "your-token-here", "your-api-key-here"}
@@ -54,21 +55,29 @@ def instruction(env_name: str, service: str) -> str:
 
 
 def missing(names=REQUIRED) -> list[str]:
-    """Load every secret that can be found into the environment; return an instruction for each one that cannot."""
-    api_key = _lookup(ASKNEWS_API_KEY, (ASKNEWS_API_KEY_SERVICE,))
-    if api_key:
-        os.environ[ASKNEWS_API_KEY] = api_key
+    """Load every required secret that can be found into the environment; return an instruction for each one that cannot."""
     problems = []
     for env_name in names:
         services = REQUIRED[env_name]
-        if env_name.startswith("ASKNEWS_") and api_key:
-            continue
         value = _lookup(env_name, services)
         if value:
             os.environ[env_name] = value
         else:
             problems.append(instruction(env_name, services[-1]))
     return problems
+
+
+def load_asknews() -> bool:
+    """Put AskNews credentials into the environment if they exist; True when AskNews can be used."""
+    api_key = _lookup(ASKNEWS_API_KEY, (ASKNEWS_API_KEY_SERVICE,))
+    if api_key:
+        os.environ[ASKNEWS_API_KEY] = api_key
+        return True
+    pair = {env_name: _lookup(env_name, (service,)) for env_name, service in ASKNEWS_PAIR.items()}
+    if not all(pair.values()):
+        return False
+    os.environ.update(pair)
+    return True
 
 
 def load(names=REQUIRED) -> None:

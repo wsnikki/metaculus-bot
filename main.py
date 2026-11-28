@@ -130,7 +130,12 @@ def live(mode: str, tier: str | None, publish: bool) -> int:
             return 0
 
     client = OpenRouterClient(budget)
-    bot = AnchoredBot(client=client, sources=[news.AskNews(budget), news.WebSearch(client)], budget=budget,
+    sources = [news.WebSearch(client)]
+    if keys.load_asknews():
+        sources.insert(0, news.AskNews(budget))
+    else:
+        print("AskNews is not set up: news comes from the web-search call only.")
+    bot = AnchoredBot(client=client, sources=sources, budget=budget,
                       expected_questions=season.expected_questions, journal_path=JOURNAL, mode=mode, tier=tier,
                       publish_reports_to_metaculus=publish, skip_previously_forecasted_questions=mode == "tournament",
                       metaculus_client=metaculus)

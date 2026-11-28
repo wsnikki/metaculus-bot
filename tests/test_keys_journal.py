@@ -10,7 +10,7 @@ from bot import config, journal, keys
 @pytest.fixture
 def empty_keychain(monkeypatch):
     stored = {}
-    for name in list(keys.REQUIRED) + [keys.ASKNEWS_API_KEY, "GITHUB_ACTIONS"]:
+    for name in list(keys.REQUIRED) + list(keys.ASKNEWS_PAIR) + [keys.ASKNEWS_API_KEY, "GITHUB_ACTIONS"]:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(keys, "_from_keychain", stored.get)
     return stored
@@ -18,14 +18,14 @@ def empty_keychain(monkeypatch):
 
 def test_each_missing_secret_gives_one_instruction_line(empty_keychain):
     problems = keys.missing()
-    assert len(problems) == 4 and all("\n" not in line for line in problems)
+    assert len(problems) == 2 and all("\n" not in line for line in problems)
     assert problems[0] == ('Missing secret metaculus-bot-token: run this in Terminal and paste the value when asked: '
                            'security add-generic-password -U -s metaculus-bot-token -a "$USER" -w')
-    for service in ("openrouter-api-key", "asknews-client-id", "asknews-secret"):
-        assert any(f"-s {service} " in line for line in problems)
+    assert any("-s openrouter-api-key " in line for line in problems)
+    assert not any("asknews" in line for line in problems)
     with pytest.raises(SystemExit) as stopped:
         keys.load()
-    assert str(stopped.value).count("Missing secret") == 4
+    assert str(stopped.value).count("Missing secret") == 2
 
 
 def test_secrets_come_from_the_keychain_into_the_environment(empty_keychain, monkeypatch):
@@ -53,10 +53,19 @@ def test_environment_wins_and_placeholders_do_not_count(empty_keychain, monkeypa
     assert len(problems) == 1 and "metaculus-bot-token" in problems[0]
 
 
+def test_asknews_is_optional_and_needs_both_halves_of_the_pair(empty_keychain, monkeypatch):
+    assert keys.load_asknews() is False
+    empty_keychain["asknews-client-id"] = "id"
+    assert keys.load_asknews() is False
+    empty_keychain["asknews-secret"] = "s"
+    assert keys.load_asknews() is True
+    for name in keys.ASKNEWS_PAIR:
+        monkeypatch.delenv(name, raising=False)
+
+
 def test_an_asknews_api_key_replaces_the_id_and_secret(empty_keychain, monkeypatch):
     empty_keychain["asknews-api-key"] = "one-key"
-    problems = keys.missing()
-    assert len(problems) == 2 and not any("asknews" in line for line in problems)
+    assert keys.load_asknews() is True
     monkeypatch.delenv(keys.ASKNEWS_API_KEY, raising=False)
 
 
