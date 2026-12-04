@@ -1,13 +1,13 @@
 {
   "name": "spring-2027",
-  "note": "One budget period: the two December MiniBench rounds plus the Spring 2027 season. Opened 21 Nov 2026.",
+  "note": "One budget period: the Spring 2027 season and its MiniBench rounds. Opened 21 Nov 2026. December skipped on 4 Dec 2026 (her word): no own money for the December rounds; start on free credits in January if granted.",
   "cap_usd": 100.0,
   "expected_questions": 950,
   "openrouter_usage_at_start": 1.391928903,
   "tournaments": [
     {
       "id": "minibench",
-      "from": "2026-12-14"
+      "from": "2027-01-11"
     },
     {
       "id": "current",

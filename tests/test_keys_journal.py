@@ -79,9 +79,9 @@ def test_on_github_the_instruction_names_the_repository_secret(empty_keychain, m
 def test_scored_tournaments_open_on_their_dates():
     season = config.load_season()
     assert season.cap_usd == 100.0
-    assert season.tournaments_open_on(date(2026, 12, 13)) == []
-    assert season.tournaments_open_on(date(2026, 12, 14)) == ["minibench"]
-    assert season.tournaments_open_on(date(2027, 1, 7)) == ["minibench", "current"]
+    assert season.tournaments_open_on(date(2026, 12, 14)) == []
+    assert season.tournaments_open_on(date(2027, 1, 7)) == ["current"]
+    assert season.tournaments_open_on(date(2027, 1, 11)) == ["minibench", "current"]
 
 
 # ---------------------------------------------------------------- journal
